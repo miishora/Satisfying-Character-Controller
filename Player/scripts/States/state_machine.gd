@@ -2,15 +2,18 @@ class_name StateMachine extends Node
 
 @export var initial_state : State
 	
-		
+var previous_state: State
+
 var active_state : State :
 	set (new_value):
+		previous_state = active_state
 		active_state = new_value
 		print(active_state)
-
+		
 func _ready() -> void:
 	for child_state : State in get_children():
 		child_state.switch_state.connect(change_state)
+		
 	change_state(initial_state)
 	
 func _process(delta: float) -> void:
@@ -35,5 +38,4 @@ func change_state(new_state : State) -> void:
 	
 	if active_state:
 		active_state.enter_state()
-	
 	

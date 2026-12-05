@@ -55,11 +55,12 @@ script = ExtResource("1_l8h54")
 initial_state = NodePath("Idle")
 metadata/_custom_type_script = "uid://gywdip5s47x3"
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=1787945245 node_paths=PackedStringArray("move_state", "fall_state", "jump_state")]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1787945245 node_paths=PackedStringArray("move_state", "fall_state", "jump_state", "player_base")]
 script = ExtResource("3_k53q1")
 move_state = NodePath("../Move")
 fall_state = NodePath("../Fall")
 jump_state = NodePath("../Jump")
+player_base = NodePath("../..")
 metadata/_custom_type_script = "uid://bxnipgrcic4y3"
 
 [node name="Move" type="Node" parent="StateMachine" unique_id=1481526363 node_paths=PackedStringArray("idle_state", "jump_state", "fall_state", "player_base")]
@@ -87,6 +88,9 @@ metadata/_custom_type_script = "uid://bxnipgrcic4y3"
 [node name="groundCheck" type="RayCast2D" parent="." unique_id=727293729]
 unique_name_in_owner = true
 target_position = Vector2(0, 5)
+
+[node name="coyoteJumpTimer" type="Timer" parent="." unique_id=1978708025]
+wait_time = 0.2
 
 [connection signal="timeout" from="strafeTimer" to="." method="_on_strafe_timer_timeout"]
 [connection signal="timeout" from="strafeTimer" to="StateMachine/Move" method="_on_strafe_timer_timeout"]

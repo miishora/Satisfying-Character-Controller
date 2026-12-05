@@ -2,6 +2,7 @@ class_name State extends Node
 
 signal switch_state(state: State)
 
+
 func enter_state() -> void:
 	pass
 	
@@ -14,3 +15,5 @@ func update(_delta : float) -> void:
 func physics_update(_delta : float) -> void:
 	pass
 	
+func get_previous_state():
+	pass

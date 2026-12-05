@@ -2,7 +2,7 @@ extends State
 
 @export var player_base: PlayerBase
 @export var fall_state: State
-@onready var ground_check: RayCast2D = %groundCheck
+
 
 func enter_state() -> void:
 	player_base.is_jumped = false

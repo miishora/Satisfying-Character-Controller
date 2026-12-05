@@ -10,6 +10,9 @@ var previous_direction : Vector2
 
 var is_intent_to_move: bool = true
 
+@export var coyote_jump_duration: float = 0.15
+var coyote_jump_timer: float = 0.0
+var can_coyote_jump : bool = false
 
 var is_jumped := false
 
@@ -56,9 +59,16 @@ func handle_jump():
 	if not Input.is_action_pressed("jump"):
 		velocity *= 0.87
 
-func handle_coyote_jump():
-	pass
+func handle_coyote_jump(delta: float):
+	coyote_jump_timer -= delta
 	
+	if coyote_jump_timer <= 0:
+		can_coyote_jump = false
+		
+		
+	if Input.is_action_just_pressed("jump"):
+		can_coyote_jump = true
+		
 func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
