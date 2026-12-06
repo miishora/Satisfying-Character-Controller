@@ -10,8 +10,13 @@ extends CharacterBody2D
 @export_category("player jumping")
 @export var gravity_multiplier: float = 2
 @export var max_jump_height: float = 300
+var can_buffer_jump:bool = false
+var is_buffer_jumping : bool =false
 
 @onready var strafe_timer: Timer = $strafeTimer
+var jump_buffer_wait_timer: float = 0.23
+var current_jump_buffer_time: float
+
 @onready var body: MeshInstance2D = $body
 
 
@@ -60,6 +65,8 @@ func apply_gravity(_delta):
 func handle_jump():
 	
 	var target_height := sqrt(max_jump_height * gravity_multiplier * get_gravity().y * 2)
+	current_jump_buffer_time = current_jump_buffer_time
+	is_buffer_jumping = false
 	#print (target_height)
 	velocity.y = -target_height
 		
@@ -67,6 +74,24 @@ func make_jump_variable_height():
 	if not Input.is_action_pressed("jump"):
 		velocity.y *= 0.87
 
+func buffer_jump(delta: float):
+	if not can_buffer_jump:
+		current_jump_buffer_time -= delta
+		if current_jump_buffer_time <= 0:
+			can_buffer_jump = true
+		print (current_jump_buffer_time)
+	else:
+		if Input.is_action_just_pressed("jump"):
+			is_buffer_jumping = true
+			
+		if is_on_floor() and is_buffer_jumping and Input.is_action_pressed("jump"):
+			can_buffer_jump = false
+			current_jump_buffer_time = current_jump_buffer_time
+			is_buffer_jumping = false
+			velocity.y = -0.01 #so that the jump state happens
+			
+			print("BUFFER JUMP")
+			
 #endregion
 
 #region PHYSICS PROCESS

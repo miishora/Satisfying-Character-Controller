@@ -16,6 +16,7 @@ size = Vector2(24, 31.7757)
 
 [node name="Player" type="CharacterBody2D" unique_id=198898836]
 script = ExtResource("1_gwnis")
+player_speed = 400
 
 [node name="body" type="MeshInstance2D" parent="." unique_id=1877024279]
 position = Vector2(-1, 0)
