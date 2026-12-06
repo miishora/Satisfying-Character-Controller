@@ -1,0 +1,12 @@
+extends State
+
+func physics_update(delta: float):
+	state_machine.player_base.apply_gravity(delta)
+	state_machine.player_base.player_movement(delta)
+	
+	var direction := Input.get_axis("left", "right")
+	
+	if state_machine.player_base.is_on_floor() and direction:
+		state_machine.change_state("move")
+	if state_machine.player_base.is_on_floor() and not direction:
+		state_machine.change_state("idle")

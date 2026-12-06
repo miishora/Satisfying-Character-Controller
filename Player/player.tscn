@@ -1,96 +1,63 @@
 [gd_scene format=3 uid="uid://ud3hlacbdclc"]
 
-[ext_resource type="Script" uid="uid://cv8m6w5vk6xj1" path="res://Player/scripts/player_base.gd" id="1_gwnis"]
-[ext_resource type="Script" uid="uid://gywdip5s47x3" path="res://Player/scripts/States/state_machine.gd" id="1_l8h54"]
+[ext_resource type="Script" uid="uid://cpidnbm2spkwa" path="res://Player/scripts/StateMachine.gd" id="1_4ntmi"]
+[ext_resource type="Script" uid="uid://ckaorx71ndfox" path="res://Player/scripts/player_base.gd" id="1_gwnis"]
+[ext_resource type="Script" uid="uid://b64ret7s2e5qj" path="res://Player/scripts/States/idle.gd" id="2_gwnis"]
 [ext_resource type="Script" uid="uid://buccd6sdhwomo" path="res://Player/scripts/States/move_state.gd" id="3_btcbx"]
-[ext_resource type="Script" uid="uid://cf1f77b8uq73v" path="res://Player/scripts/States/idle_state.gd" id="3_k53q1"]
-[ext_resource type="Script" uid="uid://bxdle8x8siyd1" path="res://Player/scripts/States/jump_state.gd" id="5_fhl08"]
-[ext_resource type="Script" uid="uid://dbtql5cbiwb35" path="res://Player/scripts/States/fall_state.gd" id="6_vtle1"]
-
-[sub_resource type="Curve" id="Curve_k53q1"]
-_data = [Vector2(0, 0), 0.0, 1.0, 0, 0, Vector2(0.78499997, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.83616424, 0, 0]
-point_count = 3
+[ext_resource type="Script" uid="uid://cu2u2ay4wwn6y" path="res://Player/scripts/States/jump.gd" id="5_fhl08"]
+[ext_resource type="Script" uid="uid://ckaxffkysrqbq" path="res://Player/scripts/States/fall.gd" id="6_fhl08"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_e3c3e"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_otgu8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e3c3e"]
-size = Vector2(4, 8)
+size = Vector2(24, 31.7757)
 
-[node name="Player" type="CharacterBody2D" unique_id=198898836 node_paths=PackedStringArray("coyote_strafe_time")]
+[node name="Player" type="CharacterBody2D" unique_id=198898836]
 script = ExtResource("1_gwnis")
-acceleration_curve = SubResource("Curve_k53q1")
-player_speed = 600.0
-coyote_strafe_time = NodePath("strafeTimer")
-max_jump_height = 200.0
-player_gravity = 2500.0
 
 [node name="body" type="MeshInstance2D" parent="." unique_id=1877024279]
-scale = Vector2(4, 8)
+position = Vector2(-1, 0)
+scale = Vector2(25.645, 34)
 mesh = SubResource("BoxMesh_e3c3e")
 
 [node name="eyes" type="MeshInstance2D" parent="body" unique_id=906273059]
 self_modulate = Color(0, 0, 0, 1)
-position = Vector2(0.335, -0.165)
-scale = Vector2(0.27, 0.295)
+position = Vector2(0.42893353, -0.14705883)
+scale = Vector2(0.3689637, 0.2886736)
 mesh = SubResource("BoxMesh_otgu8")
 
 [node name="eyes2" type="MeshInstance2D" parent="body" unique_id=91882798]
 self_modulate = Color(0, 0, 0, 1)
-position = Vector2(-0.075, -0.165)
-scale = Vector2(0.27, 0.295)
+position = Vector2(0.0016501267, -0.14705881)
+scale = Vector2(0.39323983, 0.29411766)
 mesh = SubResource("BoxMesh_otgu8")
 
+[node name="StateMachine" type="Node" parent="." unique_id=344945689]
+script = ExtResource("1_4ntmi")
+metadata/_custom_type_script = "uid://cpidnbm2spkwa"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1581515471]
+script = ExtResource("2_gwnis")
+metadata/_custom_type_script = "uid://bsmvdxtvmmyc7"
+
+[node name="Move" type="Node" parent="StateMachine" unique_id=1204723491]
+script = ExtResource("3_btcbx")
+metadata/_custom_type_script = "uid://bsmvdxtvmmyc7"
+
+[node name="Jump" type="Node" parent="StateMachine" unique_id=181830494]
+script = ExtResource("5_fhl08")
+metadata/_custom_type_script = "uid://bsmvdxtvmmyc7"
+
+[node name="Fall" type="Node" parent="StateMachine" unique_id=843114709]
+script = ExtResource("6_fhl08")
+metadata/_custom_type_script = "uid://bsmvdxtvmmyc7"
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=564171346]
+position = Vector2(-1, 0)
+scale = Vector2(1, 1.07)
 shape = SubResource("RectangleShape2D_e3c3e")
 
-[node name="strafeTimer" type="Timer" parent="." unique_id=994411051]
-unique_name_in_owner = true
-wait_time = 0.2
-one_shot = true
-
-[node name="StateMachine" type="Node" parent="." unique_id=1295562982 node_paths=PackedStringArray("initial_state")]
-script = ExtResource("1_l8h54")
-initial_state = NodePath("Idle")
-metadata/_custom_type_script = "uid://gywdip5s47x3"
-
-[node name="Idle" type="Node" parent="StateMachine" unique_id=1787945245 node_paths=PackedStringArray("move_state", "fall_state", "jump_state", "player_base")]
-script = ExtResource("3_k53q1")
-move_state = NodePath("../Move")
-fall_state = NodePath("../Fall")
-jump_state = NodePath("../Jump")
-player_base = NodePath("../..")
-metadata/_custom_type_script = "uid://bxnipgrcic4y3"
-
-[node name="Move" type="Node" parent="StateMachine" unique_id=1481526363 node_paths=PackedStringArray("idle_state", "jump_state", "fall_state", "player_base")]
-script = ExtResource("3_btcbx")
-idle_state = NodePath("../Idle")
-jump_state = NodePath("../Jump")
-fall_state = NodePath("../Fall")
-player_base = NodePath("../..")
-metadata/_custom_type_script = "uid://bxnipgrcic4y3"
-
-[node name="Jump" type="Node" parent="StateMachine" unique_id=1775009989 node_paths=PackedStringArray("player_base", "fall_state")]
-script = ExtResource("5_fhl08")
-player_base = NodePath("../..")
-fall_state = NodePath("../Fall")
-metadata/_custom_type_script = "uid://bxnipgrcic4y3"
-
-[node name="Fall" type="Node" parent="StateMachine" unique_id=2115711398 node_paths=PackedStringArray("move_state", "idle_state", "jump_state", "player_base")]
-script = ExtResource("6_vtle1")
-move_state = NodePath("../Move")
-idle_state = NodePath("../Idle")
-jump_state = NodePath("../Jump")
-player_base = NodePath("../..")
-metadata/_custom_type_script = "uid://bxnipgrcic4y3"
-
-[node name="groundCheck" type="RayCast2D" parent="." unique_id=727293729]
-unique_name_in_owner = true
-target_position = Vector2(0, 5)
-
-[node name="coyoteJumpTimer" type="Timer" parent="." unique_id=1978708025]
-wait_time = 0.2
-
-[connection signal="timeout" from="strafeTimer" to="." method="_on_strafe_timer_timeout"]
-[connection signal="timeout" from="strafeTimer" to="StateMachine/Move" method="_on_strafe_timer_timeout"]
+[node name="strafeTimer" type="Timer" parent="." unique_id=318588826]
+wait_time = 0.05
