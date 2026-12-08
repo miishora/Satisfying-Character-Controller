@@ -62,3 +62,11 @@ shape = SubResource("RectangleShape2D_e3c3e")
 
 [node name="strafeTimer" type="Timer" parent="." unique_id=318588826]
 wait_time = 0.05
+one_shot = true
+
+[node name="coyoteJumpTimer" type="Timer" parent="." unique_id=1209706937]
+process_callback = 0
+wait_time = 0.162
+one_shot = true
+
+[connection signal="timeout" from="coyoteJumpTimer" to="." method="_on_coyote_jump_timer_timeout"]

@@ -10,15 +10,20 @@ extends CharacterBody2D
 @export_category("player jumping")
 @export var gravity_multiplier: float = 2
 @export var max_jump_height: float = 300
-var can_buffer_jump:bool = false
-var is_buffer_jumping : bool =false
+var can_buffer_jump: bool = false
+var is_buffer_jumping: bool =false
 
 @onready var strafe_timer: Timer = $strafeTimer
 var jump_buffer_wait_timer: float = 0.23
 var current_jump_buffer_time: float
 
+var jump_coyote_wait_timer: float = 0.25
+var current_jump_coyote_time: float
+var can_coyote_jump: bool = false
+
 @onready var body: MeshInstance2D = $body
 
+@onready var coyote_jump_timer: Timer = $coyoteJumpTimer
 
 #region HORIZONTAL MOVEMENT 
 func player_movement(delta: float):
@@ -56,6 +61,24 @@ func try_player_strafe () -> bool:
 	return false
 #endregion
 
+func start_coyote_timer():
+	if coyote_jump_timer.is_stopped():
+		can_coyote_jump = true
+		coyote_jump_timer.start()
+
+
+func try_coyote_jump() -> bool:
+	if can_coyote_jump and Input.is_action_just_pressed("jump"):
+		can_coyote_jump = false
+		coyote_jump_timer.stop()
+		handle_jump()
+		return true
+
+	return false
+
+
+func _on_coyote_jump_timer_timeout() -> void:
+	can_coyote_jump = false
 #region Y MOVEMENT
 
 func apply_gravity(_delta):

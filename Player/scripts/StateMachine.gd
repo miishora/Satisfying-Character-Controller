@@ -7,7 +7,7 @@ var current_state : State:
 	set(new_value):
 		previous_state = current_state
 		current_state = new_value
-		print (current_state)
+		#print (current_state)
 var previous_state : State
 
 func _ready() -> void:

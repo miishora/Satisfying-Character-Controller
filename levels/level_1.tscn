@@ -12,6 +12,7 @@ size = Vector2(1002, 18)
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1486196631]
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D" unique_id=1443852137]
+self_modulate = Color(0, 0, 0, 1)
 position = Vector2(-1.0000001, 0)
 scale = Vector2(1000, 20)
 mesh = SubResource("BoxMesh_otgu8")
@@ -20,9 +21,94 @@ mesh = SubResource("BoxMesh_otgu8")
 position = Vector2(1, -1)
 shape = SubResource("RectangleShape2D_e3c3e")
 
+[node name="StaticBody2D2" type="StaticBody2D" parent="StaticBody2D" unique_id=1190900065]
+position = Vector2(-427.00006, -118.99999)
+scale = Vector2(0.16, 1.755)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D/StaticBody2D2" unique_id=297092546]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(-1.0000001, 0)
+scale = Vector2(1000, 20)
+mesh = SubResource("BoxMesh_otgu8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D2" unique_id=2093040942]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_e3c3e")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="StaticBody2D" unique_id=1766894117]
+position = Vector2(-287, -343.00003)
+scale = Vector2(0.16, 1.755)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D/StaticBody2D3" unique_id=1219805744]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(-1.0000001, 0)
+scale = Vector2(1000, 20)
+mesh = SubResource("BoxMesh_otgu8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D3" unique_id=1246899624]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_e3c3e")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="StaticBody2D" unique_id=605335519]
+position = Vector2(101, -448)
+scale = Vector2(0.16, 1.755)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D/StaticBody2D4" unique_id=553843002]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(-1.0000001, 0)
+scale = Vector2(1000, 20)
+mesh = SubResource("BoxMesh_otgu8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D4" unique_id=1404785518]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_e3c3e")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="StaticBody2D" unique_id=623590157]
+position = Vector2(450, -610)
+scale = Vector2(0.16, 1.755)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D/StaticBody2D5" unique_id=1543333108]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(-1.0000001, 0)
+scale = Vector2(1000, 20)
+mesh = SubResource("BoxMesh_otgu8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D5" unique_id=1857048012]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_e3c3e")
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="StaticBody2D" unique_id=49992589]
+position = Vector2(789, -414.99997)
+scale = Vector2(0.16, 1.755)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D/StaticBody2D6" unique_id=818400163]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(-1.0000001, 0)
+scale = Vector2(1000, 20)
+mesh = SubResource("BoxMesh_otgu8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D6" unique_id=1219704272]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_e3c3e")
+
+[node name="StaticBody2D7" type="StaticBody2D" parent="StaticBody2D" unique_id=312480098]
+position = Vector2(464.00006, -151.99994)
+scale = Vector2(0.16, 1.755)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D/StaticBody2D7" unique_id=718206310]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(-1.0000001, 0)
+scale = Vector2(1000, 20)
+mesh = SubResource("BoxMesh_otgu8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D7" unique_id=154048471]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_e3c3e")
+
 [node name="Player" parent="." unique_id=198898836 instance=ExtResource("1_vn7o3")]
-position = Vector2(-201, -818)
+position = Vector2(-185, -153)
 scale = Vector2(2.23, 2.23)
+player_speed = 600
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=952808260]
 position = Vector2(0, 0.4484277)
